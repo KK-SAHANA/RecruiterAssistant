@@ -24,10 +24,7 @@ Express Backend API (Node.js + Express)
 ⬇
 PostgreSQL Database (Sequelize ORM)
 
-yaml
-Copy code
 
----
 
 ## 🛠 Tech Stack
 
@@ -116,10 +113,7 @@ Project hosted at: github.com/KK-SAHANA/RecruiterAssistant
 📄 License
 MIT License — feel free to use, modify, and extend.
 
-yaml
-Copy code
 
----
 
 
 
