@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recruiter Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 15px;
+      background: #f7f9fc;
+    }
+    h2 {
+      text-align: center;
+      color: #0077b5;
+    }
+    .search-container {
+      margin: 15px 0;
+      text-align: center;
+    }
+    #searchInput {
+      width: 50%;
+      padding: 8px;
+      border: 2px solid #0077b5;
+      border-radius: 5px;
+    }
+    #searchBtn {
+      padding: 8px 14px;
+      background: #0077b5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #0077b5;
+      color: white;
+    }
+    button.save-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button.save-btn:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Candidate Dashboard</h2>
+
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search by name, skill or location...">
+  <button id="searchBtn">Search</button>
+</div>
+
+<table id="profilesTable">
+  <thead>
+    <tr>
+      <th>URL</th>
+      <th>Name</th>
+      <th>Location</th>
+      <th>Education</th>
+      <th>Skills</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
