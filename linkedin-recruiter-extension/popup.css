@@ -46,3 +46,29 @@ button:hover {
   margin-top: 6px;
   color: #555;
 }
+
+.input-field {
+  width: 100%;
+  margin: 6px 0;
+  padding: 6px;
+}
+
+.field-label {
+  display: block;
+  margin-top: 10px;
+}
+
+#startFeedBtn {
+  margin-top: 12px;
+  width: 100%;
+}
+
+#dashboardBtn {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.divider {
+  margin: 10px 0;
+}
+

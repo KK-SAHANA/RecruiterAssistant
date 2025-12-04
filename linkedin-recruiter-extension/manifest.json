@@ -1,15 +1,21 @@
 {
   "manifest_version": 3,
   "name": "Recruiter Assistant",
-  "version": "1.0",
-  "description": "A recruiter tool to collect and manage LinkedIn candidate profiles.",
+  "version": "1.1",
+  "description": "A recruiter tool to collect and manage LinkedIn candidate profiles + engagement automation.",
+  
   "permissions": [
     "storage",
-    "tabs"
+    "tabs",
+    "scripting",
+    "activeTab"
   ],
+  
   "host_permissions": [
-    "http://localhost:3000/*"
+    "http://localhost:3000/*",
+    "*://www.linkedin.com/*"
   ],
+
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
@@ -18,9 +24,19 @@
       "128": "icon128.png"
     }
   },
+
   "background": {
     "service_worker": "background.js"
   },
+
+  "content_scripts": [
+    {
+      "matches": ["*://www.linkedin.com/feed/*"],
+      "js": ["feedScript.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
   "web_accessible_resources": [
     {
       "resources": [

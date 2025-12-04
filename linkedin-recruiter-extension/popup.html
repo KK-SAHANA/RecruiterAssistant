@@ -8,21 +8,29 @@
 </head>
 <body>
   <div class="container">
+
     <img src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png" class="logo" />
 
     <h2>Recruiter Assistant</h2>
 
     <textarea id="profiles" placeholder="Paste LinkedIn profile URLs here (one per line).."></textarea>
-
     <button id="startBtn">Start Collecting</button>
+
+    <hr class="divider"/>
+
+    <label class="field-label"><b>Like Count:</b></label>
+    <input type="number" id="likeCount" min="1" max="20" class="input-field" placeholder="Enter number">
+
+    <label class="field-label"><b>Comment Count:</b></label>
+    <input type="number" id="commentCount" min="1" max="20" class="input-field" placeholder="Enter number">
+
+    <button id="startFeedBtn" class="btn" disabled>Start Engagement</button>
+
+    <button id="dashboardBtn" class="btn">Open Dashboard</button>
 
     <p class="note">Login to LinkedIn manually before starting.</p>
 
-    <button id="dashboardBtn">Open Dashboard</button>
-
   </div>
-  
-
 
   <script src="popup.js"></script>
 </body>

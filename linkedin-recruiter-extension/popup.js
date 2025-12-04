@@ -1,3 +1,6 @@
+// =====================
+// EXISTING COLLECTION BUTTON
+// =====================
 document.getElementById("startBtn").addEventListener("click", async () => {
   const input = document.getElementById("profiles").value.trim();
   if (!input) {
@@ -11,12 +14,10 @@ document.getElementById("startBtn").addEventListener("click", async () => {
     return;
   }
 
-  // Save URLs locally (for dashboard convenience)
   chrome.storage.local.set({ savedUrls: urls }, () => {
     console.log("Saved URLs to chrome.storage:", urls);
   });
 
-  // Also send URLs to backend so rows exist in DB
   try {
     for (const url of urls) {
       console.log("Sending URL to backend:", url);
@@ -29,20 +30,50 @@ document.getElementById("startBtn").addEventListener("click", async () => {
 
     alert("Profiles saved to backend!");
 
-    // Open LinkedIn tabs (optional)
     urls.forEach(url => chrome.tabs.create({ url }));
-
-    // Auto-open dashboard
     const dashboardUrl = chrome.runtime.getURL("dashboard.html");
     chrome.tabs.create({ url: dashboardUrl });
 
   } catch (err) {
-    console.error("Failed to send URLs to backend:", err);
-    alert("Could not reach backend. Is npm run dev running?");
+    console.error("Failed to send URLs:", err);
+    alert("Backend might be OFF. Please run npm run dev.");
   }
 });
 
+
+// =====================
+// DASHBOARD BUTTON
+// =====================
 document.getElementById("dashboardBtn").addEventListener("click", () => {
   const dashboardUrl = chrome.runtime.getURL("dashboard.html");
   chrome.tabs.create({ url: dashboardUrl });
+});
+
+
+// =====================
+// NEW : LIKE & COMMENT SECTION
+// =====================
+const likeInput = document.getElementById("likeCount");
+const commentInput = document.getElementById("commentCount");
+const startFeedBtn = document.getElementById("startFeedBtn");
+
+// Enable button only when both inputs valid
+function validateInputs() {
+  startFeedBtn.disabled = !(likeInput.value > 0 && commentInput.value > 0);
+}
+
+likeInput.addEventListener("input", validateInputs);
+commentInput.addEventListener("input", validateInputs);
+
+// On start engagement → Go to feed
+startFeedBtn.addEventListener("click", () => {
+  const likeCount = Number(likeInput.value);
+  const commentCount = Number(commentInput.value);
+
+  chrome.storage.local.set({ likeCount, commentCount }, () => {
+    console.log("Engagement counts saved:", { likeCount, commentCount });
+  });
+
+  // Open LinkedIn Feed page
+  chrome.tabs.create({ url: "https://www.linkedin.com/feed/" });
 });
